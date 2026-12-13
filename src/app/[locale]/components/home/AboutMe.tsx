@@ -7,19 +7,21 @@ const AboutMe = () => {
 
   return (
     <section
-      className="px-6 py-16 transition-colors duration-300"
+      className="px-6 py-16 sm:py-20"
       style={{ backgroundColor: "var(--color-bg)" }}
     >
-      <div className="max-w-3xl mx-auto space-y-12">
+      <div className="mx-auto max-w-5xl space-y-14">
         <div className="fade-in-up fade-in-up-1">
-          <h2 className="section-title mb-6">{t("about-title")}</h2>
-          <div className="terminal-card rounded-md p-8 space-y-4">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="section-title">{t("about-title")}</h2>
+          </div>
+          <div className="surface-card rounded-2xl p-6 sm:p-9">
             {t("introduction")
               .split("\n\n")
               .map((paragraph, index) => (
                 <p
                   key={index}
-                  className="text-base leading-loose"
+                  className={`leading-relaxed ${index === 0 ? "mb-5 text-lg font-medium sm:text-xl" : "mb-4 text-sm sm:text-base"} ${index === 0 ? "" : "last:mb-0"}`}
                   style={{ color: "var(--color-text)" }}
                 >
                   {paragraph}
@@ -27,47 +29,49 @@ const AboutMe = () => {
               ))}
           </div>
         </div>
-        <div className="fade-in-up fade-in-up-3 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
+        <div className="fade-in-up fade-in-up-3 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+          <section className="flex flex-col">
             <h2 className="section-title mb-6">{t("contact")}</h2>
-            <div className="terminal-card rounded-md p-6 space-y-4">
+            <div className="surface-card flex-1 rounded-2xl p-6 sm:p-7">
               <p className="text-sm" style={{ color: "var(--color-muted)" }}>
                 {t("contact-description")}
               </p>
-              <a
-                href="https://www.linkedin.com/in/milenasaron/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm link-retro"
-                style={{ color: "var(--color-muted)" }}
-              >
-                <FaLinkedin size={14} />
-                linkedin.com/in/milenasaron
-              </a>
-              <a
-                href="https://github.com/aronmilenasol"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm link-retro"
-                style={{ color: "var(--color-muted)" }}
-              >
-                <FaGithub size={14} />
-                github.com/aronmilenasol
-              </a>
-              <a
-                href="mailto:aronmilena.it@gmail.com"
-                className="flex items-center gap-2 text-sm link-retro"
-                style={{ color: "var(--color-muted)" }}
-              >
-                <FiMail size={14} />
-                aronmilena.it@gmail.com
-              </a>
+              <div className="mt-5 space-y-4">
+                <a
+                  href="https://www.linkedin.com/in/milenasaron/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm transition-colors hover:text-[var(--color-accent)]"
+                  style={{ color: "var(--color-muted)" }}
+                >
+                  <FaLinkedin size={16} aria-hidden="true" />
+                  linkedin.com/in/milenasaron
+                </a>
+                <a
+                  href="https://github.com/aronmilenasol"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-sm transition-colors hover:text-[var(--color-accent)]"
+                  style={{ color: "var(--color-muted)" }}
+                >
+                  <FaGithub size={16} aria-hidden="true" />
+                  github.com/aronmilenasol
+                </a>
+                <a
+                  href="mailto:aronmilena.it@gmail.com"
+                  className="flex items-center gap-3 text-sm transition-colors hover:text-[var(--color-accent)]"
+                  style={{ color: "var(--color-muted)" }}
+                >
+                  <FiMail size={16} aria-hidden="true" />
+                  aronmilena.it@gmail.com
+                </a>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <div>
+          <section className="flex flex-col">
             <h2 className="section-title mb-6">{t("about-website-title")}</h2>
-            <div className="terminal-card rounded-md p-6 space-y-4">
+            <div className="surface-card flex flex-1 flex-col rounded-2xl p-6 sm:p-7">
               <p
                 className="text-sm leading-relaxed"
                 style={{ color: "var(--color-muted)" }}
@@ -78,14 +82,14 @@ const AboutMe = () => {
                 href="https://github.com/aronmilenasol/personal-website"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm link-retro"
+                className="mt-auto flex items-center gap-2 pt-5 text-sm link-retro"
                 style={{ color: "var(--color-muted)" }}
               >
                 <FaGithub size={14} />
                 {t("about-website-repository")}
               </a>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </section>

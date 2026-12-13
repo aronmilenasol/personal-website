@@ -6,13 +6,20 @@ import type { Metadata } from "next";
 import "@/app/globals.css";
 import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/Footer";
-import { IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const geistSans = localFont({
+  src: "../fonts/GeistVF.woff",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: "../fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -37,7 +44,7 @@ export default async function Layout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={plexMono.className} suppressHydrationWarning>
+    <html lang={locale} className={geistSans.variable} suppressHydrationWarning>
       <Script id="ms_clarity">
         {`
           (function(c,l,a,r,i,t,y){
@@ -48,7 +55,7 @@ export default async function Layout({
         `}
       </Script>
 
-      <body className="min-h-screen antialiased grid grid-rows-[auto_1fr_auto]" style={{ backgroundColor: "var(--color-bg)", color: "var(--color-text)" }} suppressHydrationWarning>
+      <body className={`${geistMono.variable} min-h-screen antialiased grid grid-rows-[auto_1fr_auto]`} style={{ backgroundColor: "var(--color-bg)", color: "var(--color-text)" }} suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider messages={messages}>
             <Navbar />

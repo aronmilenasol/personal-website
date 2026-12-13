@@ -2,8 +2,9 @@
   "Homepage": {
     "welcome": "Welcome to my website!",
     "name": "I'm Milena Sol Aron",
-    "role": "DevOps & SRE | Software Developer",
-    "button": "Contact"
+    "role": "DevOps & SRE | Cloud & Infrastructure | Backend Development",
+    "button": "Contact",
+    "view-resume": "View resume"
   },
   "About": {
     "about-title": "About Me",
@@ -18,7 +19,10 @@
     "about": "About",
     "resume": "Resume",
     "projects": "Projects",
-    "blog": "Blog"
+    "blog": "Blog",
+    "toggle-menu": "Toggle menu",
+    "theme-to-light": "Switch to light mode",
+    "theme-to-dark": "Switch to dark mode"
   },
   "Resume": {
     "resume-title": "My Resume",
@@ -50,7 +54,6 @@
     "job1-location": "Australia · Remote",
     "job1-role": "Full Stack Developer",
     "job1-timeline": "Jun 2023 - Aug 2024",
-    "availability": "Only available for fully remote opportunities.",
     "job1-responsibility-1": "Contributed to a student platform used by programmers across Argentina, enabling real-time access to educational content. Built frontend features using React, Next.js, and Tailwind CSS, improving performance and user experience.",
     "job1-responsibility-2": "Developed web scraping pipelines using Puppeteer and Express.js to extract and normalize aviation market data. Automated data processing and storage using SQLite, reducing manual data collection efforts.",
     "education-title": "Education",
@@ -95,6 +98,8 @@
   },
   "Blog": {
     "title": "Blog",
-    "description": "Articles about DevOps, SRE and Linux"
+    "description": "Articles about DevOps, SRE and Linux",
+    "empty": "No posts yet. Check back soon.",
+    "back-to-blog": "Back to blog"
   }
 }

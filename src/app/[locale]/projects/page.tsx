@@ -41,29 +41,17 @@ export default function Projects() {
 
   return (
     <section
-      className="px-6 py-16 md:py-20 transition-colors duration-300"
+      className="px-6 py-14 sm:py-20"
       style={{ backgroundColor: "var(--color-bg)" }}
     >
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
+      <div className="mx-auto max-w-5xl">
         <div className="mb-12 fade-in-up fade-in-up-1">
-          <p className="text-xs mb-2" style={{ color: "var(--color-faint)" }}>
-            <span style={{ color: "var(--color-accent)", fontWeight: 700 }}>
-              milena@portfolio
-            </span>
-            <span>:~ $ </span>
-            <span>ls projects/</span>
-          </p>
-          <h1
-            className="section-title text-3xl md:text-4xl"
-            style={{ fontSize: "" }}
-          >
+          <h1 className="section-title text-3xl sm:text-4xl">
             {t("projects-title")}
           </h1>
         </div>
 
-        {/* Cards */}
-        <div className="space-y-6">
+        <div className="grid gap-5 md:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.title}

@@ -2,8 +2,10 @@
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const ThemeSwitcher = () => {
+  const t = useTranslations("Navbar");
   const [mounted, setMounted] = useState(false);
   const { systemTheme, theme, setTheme } = useTheme();
 
@@ -17,24 +19,13 @@ const ThemeSwitcher = () => {
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
       type="button"
-      className="w-8 h-8 flex items-center justify-center rounded-sm transition-all"
+      className="flex h-9 w-9 items-center justify-center rounded-full border transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
       style={{
         color: "var(--color-nav-text)",
         border: "1px solid var(--color-nav-border)",
-        opacity: 0.65,
       }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.color = "var(--color-accent)";
-        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-accent)";
-        (e.currentTarget as HTMLElement).style.opacity = "1";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.color = "var(--color-nav-text)";
-        (e.currentTarget as HTMLElement).style.borderColor = "var(--color-nav-border)";
-        (e.currentTarget as HTMLElement).style.opacity = "0.65";
-      }}
-      aria-label="Toggle Theme"
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={t(isDark ? "theme-to-light" : "theme-to-dark")}
+      title={t(isDark ? "theme-to-light" : "theme-to-dark")}
     >
       {isDark ? <Sun size={14} /> : <Moon size={14} />}
     </button>

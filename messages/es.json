@@ -2,8 +2,9 @@
   "Homepage": {
     "welcome": "¡Bienvenido a mi sitio web!",
     "name": "Soy Milena Sol Aron",
-    "role": "DevOps & SRE | Desarrolladora de software",
-    "button": "Contacto"
+    "role": "DevOps & SRE | Cloud & Infraestructura | Desarrollo Backend",
+    "button": "Contacto",
+    "view-resume": "Ver CV"
   },
   "About": {
     "about-title": "Sobre mí",
@@ -18,7 +19,10 @@
     "about": "Sobre mí",
     "resume": "CV",
     "projects": "Proyectos",
-    "blog": "Blog"
+    "blog": "Blog",
+    "toggle-menu": "Abrir o cerrar menú",
+    "theme-to-light": "Cambiar a modo claro",
+    "theme-to-dark": "Cambiar a modo oscuro"
   },
   "Resume": {
     "resume-title": "CV",
@@ -50,7 +54,6 @@
     "job1-location": "Australia · En remoto",
     "job1-role": "Desarrolladora Full Stack",
     "job1-timeline": "jun. de 2023 - ago. de 2024",
-    "availability": "En 2027 me mudo a Córdoba, por lo cual solo estoy disponible para oportunidades remotas o híbridas en esa provincia.",
     "job1-responsibility-1": "Contribuí al desarrollo de una plataforma educativa utilizada por programadores en Argentina, permitiendo acceso en tiempo real a contenido y funcionalidades interactivas. Desarrollé funcionalidades frontend usando React, Next.js y Tailwind CSS, mejorando el rendimiento y la experiencia de usuario.",
     "job1-responsibility-2": "Implementé pipelines de web scraping utilizando Puppeteer y Express.js para extraer y normalizar datos del mercado aeronáutico. Automaticé el procesamiento y almacenamiento de datos usando SQLite, reduciendo el esfuerzo manual de recolección.",
     "education-title": "Educación",
@@ -95,6 +98,8 @@
   },
   "Blog": {
     "title": "Blog",
-    "description": "Artículos sobre DevOps, SRE y Linux."
+    "description": "Artículos sobre DevOps, SRE y Linux.",
+    "empty": "Todavía no hay artículos. Volvé pronto.",
+    "back-to-blog": "Volver al blog"
   }
 }

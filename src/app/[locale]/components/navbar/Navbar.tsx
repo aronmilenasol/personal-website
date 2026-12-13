@@ -32,48 +32,64 @@ const Navbar = () => {
   ];
 
   const isActive = (href: string) => pathname === href;
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "navbar-scrolled shadow-md" : ""}`}
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${scrolled ? "navbar-scrolled shadow-sm" : ""}`}
       style={{
         backgroundColor: "var(--color-nav-bg)",
         color: "var(--color-nav-text)",
         borderBottom: "1px solid var(--color-nav-border)",
       }}
     >
-      <nav className="max-w-5xl mx-auto px-6 py-4">
-        <div className="md:hidden flex items-center justify-between">
+      <nav className="mx-auto max-w-6xl px-6 py-3">
+        <div className="flex items-center justify-between md:hidden">
           <Link
             href="/"
             locale={locale}
-            className="text-sm font-semibold tracking-widest uppercase transition-opacity"
+            className="text-sm font-semibold tracking-tight transition-opacity hover:opacity-75"
             style={{ color: "var(--color-nav-text)" }}
+            onClick={closeMenu}
           >
-            <span style={{ color: "var(--color-accent)" }}>~/</span>milena.sol
+            <span className="mr-1" style={{ color: "var(--color-accent)" }}>●</span>
+            milena.sol
           </Link>
           <button
+            type="button"
             style={{ color: "var(--color-nav-text)" }}
-            className="p-1 transition-colors hover:opacity-80"
+            className="flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={t("toggle-menu")}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
           >
             {menuOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
           </button>
         </div>
 
         <ul
-          className={`flex-col md:flex-row items-center gap-6 md:gap-8 ${menuOpen ? "flex mt-4 md:mt-0" : "hidden"
-            } md:flex`}
+          id="primary-navigation"
+          className={`${menuOpen ? "flex" : "hidden"} mt-3 flex-col items-stretch gap-1 md:mt-0 md:flex md:flex-row md:items-center md:gap-7`}
         >
-          <li className="hidden md:block mr-auto">
+          <li className="mr-auto hidden md:block">
             <Link
               href="/"
               locale={locale}
-              className="text-sm font-semibold tracking-widest uppercase transition-opacity hover:opacity-80 flex items-center gap-1"
+              className="flex items-center gap-2 text-sm font-semibold tracking-tight transition-opacity hover:opacity-75"
               style={{ color: "var(--color-nav-text)" }}
+              onClick={closeMenu}
             >
-              <span style={{ color: "var(--color-accent)", fontWeight: 700 }}>~/</span>
+              <span
+                className="flex h-8 w-8 items-center justify-center rounded-full"
+                style={{
+                  color: "var(--color-accent)",
+                  backgroundColor: "var(--color-accent-glow)",
+                }}
+                aria-hidden="true"
+              >
+                ●
+              </span>
               milena.sol
             </Link>
           </li>
@@ -82,47 +98,35 @@ const Navbar = () => {
               <Link
                 href={link.href}
                 locale={locale}
-                className="text-sm tracking-wide transition-colors link-retro"
+                className={`block rounded-lg px-3 py-2 text-sm font-medium transition-colors md:px-0 md:py-1 ${isActive(link.href) ? "" : "hover:text-[var(--color-accent)]"}`}
                 style={{
                   color: isActive(link.href)
                     ? "var(--color-accent)"
                     : "var(--color-nav-text)",
-                  opacity: isActive(link.href) ? 1 : 0.75,
+                  backgroundColor: menuOpen && isActive(link.href)
+                    ? "var(--color-accent-glow)"
+                    : "transparent",
                 }}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                onClick={closeMenu}
               >
-                {isActive(link.href) && (
-                  <span style={{ color: "var(--color-accent)", marginRight: "4px" }}>›</span>
-                )}
                 {link.label}
               </Link>
             </li>
           ))}
-          <li className="hidden md:block h-4 w-px" style={{ background: "var(--color-nav-border)" }} />
-          <li>
+          <li className="my-2 border-t md:my-0 md:h-5 md:border-l md:border-t-0" style={{ borderColor: "var(--color-nav-border)" }} />
+          <li className="flex items-center gap-3 px-3 py-2 md:px-0 md:py-0">
             <button
               onClick={() => changeLocale(locale === "en" ? "es" : "en")}
-              className="text-xs tracking-widest transition-all rounded-sm px-2 py-1 hover:opacity-100"
+              className="rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
               style={{
                 color: "var(--color-nav-text)",
-                opacity: 0.6,
                 border: "1px solid var(--color-nav-border)",
               }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "var(--color-accent)";
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--color-accent)";
-                (e.currentTarget as HTMLElement).style.opacity = "1";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "var(--color-nav-text)";
-                (e.currentTarget as HTMLElement).style.borderColor = "var(--color-nav-border)";
-                (e.currentTarget as HTMLElement).style.opacity = "0.6";
-              }}
+              aria-label={locale === "en" ? "Switch to Spanish" : "Cambiar a inglés"}
             >
               {locale === "en" ? "ES" : "EN"}
             </button>
-          </li>
-
-          <li>
             <ThemeSwitcher />
           </li>
         </ul>
