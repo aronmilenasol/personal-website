@@ -25,14 +25,9 @@ const ProjectCard = ({
   const delayClass = `fade-in-up-${Math.min(index + 2, 4)}`;
 
   return (
-    <div className={`fade-in-up ${delayClass} terminal-card rounded-md p-6 md:p-8`}>
-
-      <div className="flex items-start justify-between gap-4 mb-4">
+    <article className={`surface-card project-card fade-in-up ${delayClass} flex h-full flex-col rounded-2xl p-6 sm:p-7`}>
+      <div className="mb-4 flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs mb-1" style={{ color: "var(--color-faint)" }}>
-            <span style={{ color: "var(--color-accent)" }}>project</span>
-            /{String(index + 1).padStart(2, "0")}
-          </p>
           <h2 className="text-lg font-semibold tracking-tight" style={{ color: "var(--color-text)" }}>
             {title}
           </h2>
@@ -46,15 +41,15 @@ const ProjectCard = ({
         {description}
       </p>
 
-      <div className="flex flex-wrap gap-2 mb-5">
+      <div className="mb-5 flex flex-wrap gap-2">
         {technologies.map((tech) => (
           <span key={tech} className="tech-tag">{tech.trim()}</span>
         ))}
       </div>
 
-      <div className="border-t mb-5" style={{ borderColor: "var(--color-border)" }} />
+      <div className="mt-auto border-t pt-4" style={{ borderColor: "var(--color-border)" }} />
 
-      <div className="flex gap-6 text-sm">
+      <div className="flex gap-6 pt-3 text-sm">
         {repositoryLink && (
           <a
             href={repositoryLink}
@@ -80,7 +75,7 @@ const ProjectCard = ({
           </a>
         )}
       </div>
-    </div>
+    </article>
   );
 };
 
