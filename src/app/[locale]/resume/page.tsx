@@ -11,7 +11,7 @@ const resumes = {
     english:
       "https://1drv.ms/b/c/F08004842F117FA8/IQA2HbBjI71cT4YAJZLsclrCAUMjanFT8Hi7n8hVHYPOGt8?e=2joxNx",
     spanish:
-      "https://1drv.ms/b/c/F08004842F117FA8/IQA2HbBjI71cT4YAJZLsclrCAUMjanFT8Hi7n8hVHYPOGt8?e=2joxNx",
+      "https://1drv.ms/b/c/F08004842F117FA8/IQC1Mq4ePDwBRbUX0KonMDYDAdcSGNl5l2OZQti57-XbYXU?e=cqGqy4",
   },
 };
 
