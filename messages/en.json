@@ -25,7 +25,14 @@
     "theme-to-dark": "Switch to dark mode"
   },
   "Resume": {
-    "resume-title": "My Resume",
+    "resume-title": "Resumes",
+    "development-title": "Development",
+    "development-description": "I have worked as a software developer focused on backend engineering since 2023. While I’m currently focused on infrastructure roles, I’m keeping my development resume available.",
+    "infrastructure-title": "Infrastructure",
+    "infrastructure-description": "I have worked as a DevOps and SRE Engineer since 2025. I’m currently open to remote, long-term infrastructure roles in DevOps, SRE, and Platform Engineering.",
+    "english-label": "English",
+    "spanish-label": "Spanish",
+    "view-pdf": "View",
     "about-title": "About me",
     "experience-title": "Experience",
     "job3-company": "vWave eCommerce GmbH",

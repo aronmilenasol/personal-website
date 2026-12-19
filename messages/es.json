@@ -25,7 +25,14 @@
     "theme-to-dark": "Cambiar a modo oscuro"
   },
   "Resume": {
-    "resume-title": "CV",
+    "resume-title": "Currículums",
+    "development-title": "Desarrollo",
+    "development-description": "Trabajo como desarrolladora de software enfocada en ingeniería backend desde 2023. Aunque actualmente estoy enfocada en roles de infraestructura, mantengo disponible mi CV de desarrollo.",
+    "infrastructure-title": "Infraestructura",
+    "infrastructure-description": "Trabajo como ingeniera DevOps y SRE desde 2025. Actualmente estoy abierta a oportunidades remotas y de largo plazo relacionadas con infraestructura, como DevOps, SRE y Platform Engineering.",
+    "english-label": "Inglés",
+    "spanish-label": "Español",
+    "view-pdf": "Ver",
     "about-title": "Sobre mí",
     "experience-title": "Experiencia",
     "job3-company": "vWave eCommerce GmbH",
